@@ -1,20 +1,20 @@
-# Housecairn for Home Assistant
+# HouseCairn for Home Assistant
 
-<p align="center"><img src="custom_components/housecairn/brand/logo@2x.png" alt="Housecairn" width="320"></p>
+<p align="center"><img src="custom_components/housecairn/brand/logo@2x.png" alt="HouseCairn" width="320"></p>
 
 **Everything your home needs, room by room: what to do, when, with what, and for how much.**
 
 HouseCairn helps you not forget the upkeep of your home, know what it costs and plan its renovation work, room by room. See [what HouseCairn does](https://github.com/HouseCairn/housecairn#what-it-does).
 
-This integration brings Housecairn into Home Assistant: see what needs doing in
+This integration brings HouseCairn into Home Assistant: see what needs doing in
 your home on a dashboard, and mark it done there. For example:
 
 - the smoke detector test that is overdue shows in a sensor and in the
   **Tasks** to-do list of the home;
-- the boiler service due today is checked off from that list, and Housecairn
+- the boiler service due today is checked off from that list, and HouseCairn
   schedules the next one;
 - a leak sensor that stays wet, or a battery that stays low, reports a problem
-  in Housecairn, in the right room, with one of the two blueprints.
+  in HouseCairn, in the right room, with one of the two blueprints.
 
 [![CI](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/ci.yml?query=branch%3Amain)
 [![Validate](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/validate.yml?query=branch%3Amain)
@@ -31,7 +31,7 @@ your home on a dashboard, and mark it done there. For example:
 
 No screenshot yet: none has been taken in a real Home Assistant instance.
 
-The full description is in the [guide](docs/guide.md); Housecairn's own
+The full description is in the [guide](docs/guide.md); HouseCairn's own
 documentation is at <https://docs.housecairn.app>.
 
 ## What it does
@@ -41,11 +41,11 @@ documentation is at <https://docs.housecairn.app>.
 - **A to-do list per home**, named **Tasks**: open tasks overdue, due today or
   due in the next 14 days, with their date and room, then the open tasks
   without a date, then the tasks done in the last seven days (checked).
-- **Mark a task done** by checking it: Housecairn records it today and creates
+- **Mark a task done** by checking it: HouseCairn records it today and creates
   the next occurrence of a repeating task. Unchecking a task done in the last
   seven days takes the "Done" back.
 - **An action to report a problem**: `housecairn.report` creates a report in
-  Housecairn from an automation, without ever making a duplicate (example in
+  HouseCairn from an automation, without ever making a duplicate (example in
   the [guide](docs/guide.md#action-report-a-problem)). Given the entity that saw
   the problem, it finds the room by the area of the entity and the item by its
   device, and can add the device to the room when it is missing
@@ -53,8 +53,8 @@ documentation is at <https://docs.housecairn.app>.
 - **Two blueprints**: report when an entity stays in a state (a leak, a boiler
   fault) or when a value stays below a threshold (a battery), with an import
   button ([blueprints](docs/guide.md#blueprints)).
-- **A Housecairn API token, never a Home Assistant token**: limited to the homes
-  and rights you choose in Housecairn, revocable there at any time.
+- **A HouseCairn API token, never a Home Assistant token**: limited to the homes
+  and rights you choose in HouseCairn, revocable there at any time.
 - **Reauthentication** when the token expires or is revoked: Home Assistant asks
   for a new one.
 - **Diagnostics** without the token, the address, or the names of the home,
@@ -66,17 +66,17 @@ documentation is at <https://docs.housecairn.app>.
 1. In HACS, open the top-right menu, choose **Custom repositories**, add
    `https://github.com/HouseCairn/home-assistant-housecairn` with the type
    **Integration** (or use the button above).
-2. Install **Housecairn**, then restart Home Assistant.
-3. In Housecairn, open **More** > **Me** > **API tokens** > **Create a token**:
+2. Install **HouseCairn**, then restart Home Assistant.
+3. In HouseCairn, open **More** > **Me** > **API tokens** > **Create a token**:
    a name (such as "Home Assistant"), the rights **Read** and **Write** (Write
    is needed to mark tasks done, take a "Done" back and report a problem; Read
    alone gives a read-only list), the **home** to show, and how long it lasts.
    Copy the token: it is shown once.
 4. In Home Assistant, go to **Settings** > **Devices & services** >
-   **Add integration**, pick **Housecairn**, and enter the address of
-   Housecairn (such as `https://housecairn.example.com`, with its path if it is
+   **Add integration**, pick **HouseCairn**, and enter the address of
+   HouseCairn (such as `https://housecairn.example.com`, with its path if it is
    served under one) and the token. The integration checks both before saving.
-   With the Housecairn app of Home Assistant, **Housecairn (Home Assistant
+   With the HouseCairn app of Home Assistant, **HouseCairn (Home Assistant
    app)** is already offered there: choose **Add** and paste the token, no
    address needed.
 
@@ -88,8 +88,8 @@ token bound to several homes and a home that requires a sign-in provider:
 ## Requirements
 
 - Home Assistant 2026.10 or later.
-- A Housecairn instance reachable from Home Assistant, version 0.1.0 or later.
-- With the [Housecairn app](https://github.com/HouseCairn/home-assistant-addons)
+- A HouseCairn instance reachable from Home Assistant, version 0.1.0 or later.
+- With the [HouseCairn app](https://github.com/HouseCairn/home-assistant-addons)
   for Home Assistant: nothing more. A version of the app that announces itself
   is found on its own and only asks for the token
   ([how](docs/guide.md#the-housecairn-app-of-home-assistant)); an older one
@@ -100,23 +100,23 @@ token bound to several homes and a home that requires a sign-in provider:
 
 - **Nothing but "Done", "Undo" and the report from Home Assistant**: no new
   task, no rename, no new date, no deletion; plan and change tasks in
-  Housecairn.
+  HouseCairn.
 - **Tasks due more than 14 days ahead** are not in the to-do list; tasks done
   more than seven days ago are not either. Undoing a "Done" is refused when
   the next occurrence of a repeating task has been changed since.
 - **A home that requires a sign-in provider** needs a token created while signed
-  in through that provider; otherwise Housecairn refuses it
+  in through that provider; otherwise HouseCairn refuses it
   ([how](docs/guide.md#a-home-that-requires-a-sign-in-provider)).
 - **A repeating task done lately is listed twice** under the same title (open
   and checked): an automation must use the `uid` of the item.
-- **Housecairn counts at most twenty waiting reports** per person and per home.
+- **HouseCairn counts at most twenty waiting reports** per person and per home.
 - **The room is found by name**: the area in Home Assistant and the room in
-  Housecairn must have the same name (case, accents and spaces aside). No room
+  HouseCairn must have the same name (case, accents and spaces aside). No room
   is ever created; no match, or several, gives a report without a place. Adding
   a device as an item needs a person who may change the home (not a viewer).
 - **Polling every five minutes** (five requests); the list is read again right
   after a task is marked done or taken back.
-- **"Today" is the date in Home Assistant's time zone**, while Housecairn decides
+- **"Today" is the date in Home Assistant's time zone**, while HouseCairn decides
   what is overdue in its own: use the same time zone for both.
 - **No calendar yet, and no other action than `housecairn.report`**: planned in
   [docs/plan.md](docs/plan.md).
@@ -125,38 +125,38 @@ token bound to several homes and a home that requires a sign-in provider:
 
 **Alpha.** 0.1.0 is the first version, a test version: sensors, the
 to-do list with "Done" and "Undo", tasks without a date, the `housecairn.report`
-action. It needs Housecairn 0.1.0 or later. Expect changes from one 0.x version
+action. It needs HouseCairn 0.1.0 or later. Expect changes from one 0.x version
 to the next; the [changelog](CHANGELOG.md) says what changed.
 
 ## Privacy and security
 
-- The integration talks to the address you entered, or the one the Housecairn
+- The integration talks to the address you entered, or the one the HouseCairn
   app announced, and nowhere else: no
   telemetry, no tracker, no dependency beyond Home Assistant itself.
 - The token is stored in the configuration entry only, never written to the
   logs, and redacted from the diagnostics. The TLS certificate of the server is
   verified by default.
-- Report a vulnerability as described in Housecairn's
+- Report a vulnerability as described in HouseCairn's
   [SECURITY.md](https://github.com/HouseCairn/housecairn/blob/main/SECURITY.md),
   not in a public issue.
 
 ## Contributing
 
-Issues and pull requests are welcome. Contributions follow Housecairn's
+Issues and pull requests are welcome. Contributions follow HouseCairn's
 [CONTRIBUTING.md](https://github.com/HouseCairn/housecairn/blob/main/CONTRIBUTING.md):
 the [Contributor License Agreement](https://github.com/HouseCairn/housecairn/blob/main/CLA.md)
 and a `Signed-off-by` line on each commit. AI coding agents start with
-Housecairn's [AGENTS.md](https://github.com/HouseCairn/housecairn/blob/main/AGENTS.md)
+HouseCairn's [AGENTS.md](https://github.com/HouseCairn/housecairn/blob/main/AGENTS.md)
 and this repository's [plan](docs/plan.md). How to run the checks:
 [Development](docs/guide.md#development).
 
 This integration is developed with an AI coding agent, under human review. Each
 pull request says which tool was used.
 
-## The Housecairn repositories
+## The HouseCairn repositories
 
 - [housecairn](https://github.com/HouseCairn/housecairn): the web application, to install first.
-- [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons): Housecairn as a Home Assistant app (add-on).
+- [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons): HouseCairn as a Home Assistant app (add-on).
 - [home-assistant-housecairn](https://github.com/HouseCairn/home-assistant-housecairn): the Home Assistant integration (HACS) (this repository).
 - [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, in development, not on the stores yet.
 - [website](https://github.com/HouseCairn/website): the site <https://housecairn.app>.
@@ -168,5 +168,5 @@ Website: <https://housecairn.app>. Documentation, in English and French:
 ## License
 
 Housecairn, by Robvred. Copyright (C) 2026 Robvred.
-[AGPL-3.0-only](LICENSE), like Housecairn, with the additional terms of
+[AGPL-3.0-only](LICENSE), like HouseCairn, with the additional terms of
 [NOTICE](NOTICE).

@@ -419,7 +419,7 @@ class HouseCairnClient:
             raise
         except HouseCairnError as exc:
             _LOGGER.warning(
-                "Housecairn gave an unexpected answer to the probe of the write scope (%s); "
+                "HouseCairn gave an unexpected answer to the probe of the write scope (%s); "
                 "the to-do list stays read only",
                 exc,
             )

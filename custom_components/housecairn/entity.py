@@ -21,7 +21,7 @@ class HouseCairnEntity(CoordinatorEntity[HouseCairnCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, coordinator.home_id)},
             name=entry.title,
-            manufacturer="Housecairn",
+            manufacturer="HouseCairn",
             model="Home",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url=entry.data[CONF_URL],

@@ -1,5 +1,5 @@
 name: Something does not work
-description: Tell us what went wrong with the Housecairn integration for Home Assistant.
+description: Tell us what went wrong with the HouseCairn integration for Home Assistant.
 labels:
   - bug
 assignees:
@@ -57,5 +57,5 @@ body:
     id: log
     attributes:
       label: "Home Assistant log (optional)"
-      description: "In Home Assistant, open Settings, System, Logs, and copy the lines about Housecairn. Remove addresses and names before you paste."
+      description: "In Home Assistant, open Settings, System, Logs, and copy the lines about HouseCairn. Remove addresses and names before you paste."
       render: text
