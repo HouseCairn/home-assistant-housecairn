@@ -12,7 +12,7 @@
         },
         "data_description": {
           "url": "For example {example_url}",
-          "api_token": "Read; Write to mark a task done or report a problem.",
+          "api_token": "Needs Read; Write to mark a task done or report a problem.",
           "verify_ssl": "Turn off only for a self-signed certificate you trust."
         }
       },
@@ -23,7 +23,7 @@
           "api_token": "HouseCairn API token"
         },
         "data_description": {
-          "api_token": "Read; Write to mark a task done or report a problem."
+          "api_token": "Needs Read; Write to mark a task done or report a problem."
         }
       },
       "home": {
@@ -62,7 +62,7 @@
       "ssl_error": "The certificate of this address was refused. Check the address and the certificate setting.",
       "invalid_auth": "Invalid, expired or revoked token. Check it, or create a new one.",
       "insufficient_scope": "The token does not have the Read right. Create one with Read.",
-      "no_homes": "The token opens no home. Create one and tick the home to show.",
+      "no_homes": "The token opens no home. Create a token and tick the home to show.",
       "home_locked": "This home opens only after signing in through its provider. In New API token, use Continue with next to the home, then create it.",
       "wrong_home": "The token does not open this home. Create one that opens it.",
       "unknown": "Unexpected answer from HouseCairn. Try again later."

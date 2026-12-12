@@ -766,7 +766,7 @@ async def test_an_entry_made_by_discovery_at_the_same_address_is_not_reloaded(
 async def test_the_texts_of_the_discovered_app() -> None:
     for path, app in (
         (STRINGS, "Home Assistant app"),
-        (STRINGS.parent / "translations" / "fr.json", "app Home Assistant"),
+        (STRINGS.parent / "translations" / "fr.json", "module Home Assistant"),
     ):
         config = json.loads(path.read_text())["config"]
         assert config["flow_title"] == f"{{name}} ({app})"

@@ -1,6 +1,6 @@
 {
   "config": {
-    "flow_title": "{name} (app Home Assistant)",
+    "flow_title": "{name} (module Home Assistant)",
     "step": {
       "user": {
         "title": "Se connecter à HouseCairn",
@@ -12,18 +12,18 @@
         },
         "data_description": {
           "url": "Par exemple {example_url}",
-          "api_token": "Lecture ; Écriture pour marquer une tâche comme faite ou signaler un problème.",
+          "api_token": "Lecture requise ; Écriture : marquer une tâche comme faite, signaler un problème.",
           "verify_ssl": "À désactiver seulement pour un certificat autosigné de confiance."
         }
       },
       "hassio_confirm": {
-        "title": "{addon} (app Home Assistant)",
+        "title": "{addon} (module Home Assistant)",
         "description": "Créez un jeton dans {addon} : Plus, Moi, Jetons d'API.",
         "data": {
           "api_token": "Jeton d'API HouseCairn"
         },
         "data_description": {
-          "api_token": "Lecture ; Écriture pour marquer une tâche comme faite ou signaler un problème."
+          "api_token": "Lecture requise ; Écriture : marquer une tâche comme faite, signaler un problème."
         }
       },
       "home": {
@@ -62,7 +62,7 @@
       "ssl_error": "Le certificat de cette adresse a été refusé. Vérifiez l'adresse et le réglage du certificat.",
       "invalid_auth": "Jeton invalide, expiré ou révoqué. Vérifiez-le, ou créez-en un nouveau.",
       "insufficient_scope": "Le jeton n'a pas le droit Lecture. Créez-en un avec Lecture.",
-      "no_homes": "Le jeton n'ouvre aucun logement. Créez-en un en cochant le logement à afficher.",
+      "no_homes": "Le jeton n'ouvre aucun logement. Créez un jeton et cochez le logement à afficher.",
       "home_locked": "Ce logement ne s'ouvre qu'après une connexion par son fournisseur. Dans Nouveau jeton d'API, utilisez Continuer avec à côté du logement, puis créez-le.",
       "wrong_home": "Le jeton n'ouvre pas ce logement. Créez-en un qui l'ouvre.",
       "unknown": "Réponse inattendue de HouseCairn. Réessayez plus tard."
@@ -71,7 +71,7 @@
       "already_configured": "Ce logement est déjà configuré.",
       "reauth_successful": "Le nouveau jeton est enregistré.",
       "probe_failed": "HouseCairn n'a pas pu vérifier les droits du jeton. Réessayez.",
-      "invalid_discovery_info": "L'app HouseCairn n'a donné aucune adresse. Ajoutez plutôt l'intégration avec son adresse."
+      "invalid_discovery_info": "Le module HouseCairn n'a donné aucune adresse. Ajoutez plutôt l'intégration avec son adresse."
     }
   },
   "entity": {
