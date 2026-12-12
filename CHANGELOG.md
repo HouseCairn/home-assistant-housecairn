@@ -3,7 +3,7 @@
 The versions of the integration, the newest first. The plan of each lot is in
 [docs/plan.md](docs/plan.md).
 
-## Unreleased
+## 0.3.1 (2026-12-12)
 
 - **Shorter texts, in English and French.** The dialogs, errors and the action
   say what happened and what to do, in 25 words at most (12 for the help of a
