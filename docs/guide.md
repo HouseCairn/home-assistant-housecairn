@@ -5,34 +5,34 @@ the [README](../README.md).
 
 ## How it connects
 
-Home Assistant calls the Housecairn API (`/api/v1`) with a **Housecairn API
-token** that you create in Housecairn and paste into the setup dialog.
+Home Assistant calls the HouseCairn API (`/api/v1`) with a **HouseCairn API
+token** that you create in HouseCairn and paste into the setup dialog.
 
-- You create the token in Housecairn itself: **More, Me, API tokens, Create a token**. You name
+- You create the token in HouseCairn itself: **More, Me, API tokens, Create a token**. You name
   it, tick the rights, choose the homes it opens and how long it lasts (30 days,
   90 days or a year); the token is shown once, so copy it into the setup dialog
   of Home Assistant. You can revoke it from the same screen at any time.
-- **No Home Assistant token is ever created, asked for or sent to Housecairn.**
+- **No Home Assistant token is ever created, asked for or sent to HouseCairn.**
 - Rights of the token: **Read** is enough for the sensors and the to-do list.
   Add **Write** to mark a task done from Home Assistant, take a "Done" back and
   report a problem. Without Write the to-do list is shown but read-only, and
   the action is refused. The token is bound to the homes
-  you choose in Housecairn; it cannot see any other.
+  you choose in HouseCairn; it cannot see any other.
 - A token expires: when it does, Home Assistant shows a notification asking for a
   new one (see [Setup](#setup)).
 - It is stored in the configuration entry of the integration, never written to
   the logs, and redacted from the diagnostics.
-- The TLS certificate of the server is verified by default. The Housecairn app
+- The TLS certificate of the server is verified by default. The HouseCairn app
   of Home Assistant, found by discovery, is reached over plain HTTP on the
   internal network of the Supervisor, which never leaves the machine.
-- The integration talks to the address you entered, or the one the Housecairn
+- The integration talks to the address you entered, or the one the HouseCairn
   app announced, and nowhere else. It has no
   telemetry and no dependency beyond Home Assistant itself.
 
 ## Requirements
 
 - Home Assistant 2026.10 or later.
-- A Housecairn instance reachable from Home Assistant, version 0.1.0 or later
+- A HouseCairn instance reachable from Home Assistant, version 0.1.0 or later
   (it has the **API tokens** screen, the filter of the tasks without a date and
   the tokens of a home that requires a sign-in provider), and a token with the
   Read right (and Write to mark tasks done and report problems) bound to the
@@ -43,17 +43,17 @@ token** that you create in Housecairn and paste into the setup dialog.
 
 ## Setup
 
-### The Housecairn app of Home Assistant
+### The HouseCairn app of Home Assistant
 
-When Housecairn runs as the [Housecairn app](https://github.com/HouseCairn/home-assistant-addons)
+When HouseCairn runs as the [HouseCairn app](https://github.com/HouseCairn/home-assistant-addons)
 of Home Assistant, the app tells Home Assistant where to reach it, and
-**Settings** > **Devices & services** offers **Housecairn (Home Assistant
+**Settings** > **Devices & services** offers **HouseCairn (Home Assistant
 app)** under the discovered integrations. Choose **Add**, then paste the API
 token: there is no address to enter and no certificate setting.
 
 - Home Assistant reaches the app directly on the internal network of the
   Supervisor, at `http://<host name of the app>:8000`, as the app announced it.
-  This address only works from Home Assistant: open Housecairn from the
+  This address only works from Home Assistant: open HouseCairn from the
   sidebar, as before.
 - Create the token in the app (**More, Me, API tokens, Create a token**), as
   described in [How it connects](#how-it-connects). The integration checks it
@@ -68,9 +68,9 @@ token: there is no address to enter and no certificate setting.
 - **Ignore** on the discovered app hides it until the app announces another
   address.
 - Once an entry has been created by discovery, a second home opened by the same
-  token is added by the manual flow (**Add integration**, **Housecairn**), with the
+  token is added by the manual flow (**Add integration**, **HouseCairn**), with the
   address `http://<host name of the app>:8000`. Read the host name on the page of
-  the app (**Settings** > **Apps** > Housecairn), or in the log of the app, which
+  the app (**Settings** > **Apps** > HouseCairn), or in the log of the app, which
   announces it at start. The address of the sidebar (Ingress) is not the one to
   enter: it only works in a browser.
 
@@ -78,17 +78,17 @@ An app that does not announce itself yet (an older version) is added by hand,
 as below, with an address that reaches it from Home Assistant without its
 interface, such as its port.
 
-### Any other Housecairn
+### Any other HouseCairn
 
-Enter the address of Housecairn (for example `https://housecairn.example.com`)
+Enter the address of HouseCairn (for example `https://housecairn.example.com`)
 and the API token. The integration checks both with a real call before saving.
-The address may contain a path when Housecairn is served under a prefix
+The address may contain a path when HouseCairn is served under a prefix
 (`https://example.com/housecairn/`): the integration keeps it in every request.
 
 The integration then finds out, without changing anything, whether the token has
-the Write right. If it has not, the dialog says that the to-do list will be
-read-only and that a token with Read and Write is needed to mark tasks done;
-you can add the home anyway.
+the Write right. If it has not, the dialog says that the home will be read-only;
+you can add it anyway. To mark tasks done later, create a token with Read and
+Write and set up the integration again.
 
 Each home is a separate entry, identified by the UUID of the home: the same
 home cannot be added twice. If the token is bound to several homes, the dialog
@@ -102,11 +102,11 @@ the new token has no Write right).
 
 ### A home that requires a sign-in provider
 
-In Housecairn an owner can require that a home be opened only by people signed in
+In HouseCairn an owner can require that a home be opened only by people signed in
 through a given sign-in provider. A token opens such a home only if it was created
 in a session signed in through that provider:
 
-1. In Housecairn, open **More, Me, API tokens, Create a token**.
+1. In HouseCairn, open **More, Me, API tokens, Create a token**.
 2. If you signed in with a password or a passkey, the home is listed but cannot be
    ticked: use **Continue with** and the name of the provider next to it. You sign
    in through the provider and come back to the form.
@@ -114,7 +114,7 @@ in a session signed in through that provider:
 
 The token remembers the provider and opens the home as long as the home requires
 that provider, or no provider at all. If the token was created otherwise, or if an
-owner later requires another provider, Housecairn refuses it (`sso_required`):
+owner later requires another provider, HouseCairn refuses it (`sso_required`):
 Home Assistant then asks for a new token and says why, and the steps above give
 one.
 
@@ -138,18 +138,18 @@ One list per home, named **Tasks**. It shows the open tasks that are overdue, du
 today or due in the next 14 days, oldest first, each with its date and, when the
 task has one, its room as the description. Why 14 days: far enough to plan a
 week or a weekend, near enough that a yearly task due next autumn does not sit in
-the list all year. A task that Housecairn hides until a few days before its date
-(its own setting) stays hidden in the list too, as in Housecairn. The open tasks
+the list all year. A task that HouseCairn hides until a few days before its date
+(its own setting) stays hidden in the list too, as in HouseCairn. The open tasks
 **without a date** come after them, with no date.
 
 Below, checked, come the tasks **marked done in the last seven days** (today and
 the six days before), the latest first. Skipped tasks are not among them.
 
-Checking an item marks the task **done** in Housecairn (today's date, no cost or
-note), and Housecairn creates the next occurrence of a repeating task by itself.
+Checking an item marks the task **done** in HouseCairn (today's date, no cost or
+note), and HouseCairn creates the next occurrence of a repeating task by itself.
 **Unchecking** a task done in the last seven days takes that "Done" back
-(Housecairn's undo): the task is open again, and the next occurrence of a
-repeating task is removed. Housecairn refuses it when that next occurrence has
+(HouseCairn's undo): the task is open again, and the next occurrence of a
+repeating task is removed. HouseCairn refuses it when that next occurrence has
 been changed since (moved, noted or done); Home Assistant then says so. The list
 is read again right away in both cases, without waiting for the next five
 minutes. Both need a token with the Write right; without it the list is
@@ -161,16 +161,16 @@ the title takes the first, the open one, and fails when asked to uncheck it: use
 the `uid` of the item (the automation and the Home Assistant interface already do).
 
 Nothing else is offered from Home Assistant: no new task, no rename, no new date,
-no deletion. Housecairn deletes a task with all of its occurrences, which is not
-what deleting a line of a to-do list means. Plan and change tasks in Housecairn.
+no deletion. HouseCairn deletes a task with all of its occurrences, which is not
+what deleting a line of a to-do list means. Plan and change tasks in HouseCairn.
 
-If somebody closed the task in Housecairn meanwhile, or removed it, Home
-Assistant says so ("already marked done or skipped in Housecairn") and the list
-is refreshed.
+If somebody closed the task in HouseCairn meanwhile, or removed it, Home
+Assistant says so ("already done or skipped in HouseCairn") and the list is
+refreshed.
 
 ### Action: report a problem
 
-`housecairn.report` creates a report in Housecairn, as if the person who owns
+`housecairn.report` creates a report in HouseCairn, as if the person who owns
 the token had used the Report screen. It needs a token with the Write right;
 without it the action fails and says so.
 
@@ -178,7 +178,7 @@ without it the action fails and says so.
 | --- | --- |
 | `config_entry_id` | The home (its entry in Home Assistant). Required. |
 | `title` | What is wrong, 200 characters at most. Required. |
-| `room`, `item`, `article` | The identifier in Housecairn of a room, an item or a stock item, to say where. At most one. Optional; when given, it comes before the three fields below. |
+| `room`, `item`, `article` | The identifier in HouseCairn of a room, an item or a stock item, to say where. At most one. Optional; when given, it comes before the three fields below. |
 | `entity_id` | The entity that saw the problem: the place is then found from it (see [Where the report goes](#where-the-report-goes)). Optional. |
 | `area_id` | An area of Home Assistant whose room is used instead of the area of the entity. Optional. |
 | `create_item` | Add the device of the entity to the room when the room has no item with its name. Optional, false by default (true in the blueprints). |
@@ -213,17 +213,17 @@ automation:
         data:
           config_entry_id: 0123456789abcdef0123456789abcdef
           title: "Smoke detector battery low"
-          # The identifier of the detector in Housecairn, if it is an item there.
+          # The identifier of the detector in HouseCairn, if it is an item there.
           item: 3f2b0c7e-1d2a-4c5b-9e8f-0a1b2c3d4e5f
         response_variable: report
       - action: persistent_notification.create
         data:
           message: >-
-            {{ 'Reported in Housecairn' if report.created
-               else 'Already reported in Housecairn' }}
+            {{ 'Reported in HouseCairn' if report.created
+               else 'Already reported in HouseCairn' }}
 ```
 
-The automation editor offers the home in a list. Housecairn counts at most twenty
+The automation editor offers the home in a list. HouseCairn counts at most twenty
 waiting reports per person and per home, and refuses more until some are dealt with.
 
 ### Where the report goes
@@ -231,19 +231,19 @@ waiting reports per person and per home, and refuses more until some are dealt w
 With `entity_id`, nothing has to be looked up by hand: the report goes where the
 entity is. Say a boiler in Home Assistant is in the area **Kitchen**, and its
 fault sensor turns on. The report goes to the room **Kitchen** of the home in
-Housecairn, on the item **Boiler** of that room; if the room has no such item and
+HouseCairn, on the item **Boiler** of that room; if the room has no such item and
 `create_item` is true, the boiler is added to the room first.
 
 1. **The room** is the area of the entity, or else the area of its device. It is
    matched to a room of the home by name, whatever the case, the accents and the
    spaces (the area "Entrée" matches the room "entree"). `area_id` gives another
-   area. No room is ever created in Housecairn: when no room has that name, or
+   area. No room is ever created in HouseCairn: when no room has that name, or
    several have, the report has no place (`room_match: none` or `ambiguous`).
 2. **The item** is the device of the entity, found in this order:
    - the item already linked to that device (`linked`). The link is kept by
      Home Assistant, in the storage of the integration; it holds when the device
      or the item is renamed, and is forgotten when the item was deleted in
-     Housecairn, the search then starting again;
+     HouseCairn, the search then starting again;
    - an item of the room with the name of the device, the name you gave it in
      Home Assistant if any (`matched`), with the same comparison as the room;
    - with `create_item`, a new piece of equipment in the room, named after the
@@ -255,13 +255,13 @@ Housecairn, on the item **Boiler** of that room; if the room has no such item an
 
 What it needs:
 
-- the **same name** for the area in Home Assistant and the room in Housecairn;
+- the **same name** for the area in Home Assistant and the room in HouseCairn;
 - a token with the **Write** right, as for every report, and, to add a device,
   a person who may change the home (an owner or a member: a viewer can report
   but not add items, and the report then goes to the room alone).
 
 Nothing is changed in Home Assistant: no area, device or entity is created or
-edited, and the items of Housecairn do not become devices of Home Assistant.
+edited, and the items of HouseCairn do not become devices of Home Assistant.
 
 Example: a leak sensor on for five minutes, wherever it is.
 
@@ -310,7 +310,9 @@ https://raw.githubusercontent.com/HouseCairn/home-assistant-housecairn/main/blue
 Both also take a title (by default "Problem detected:" or "Low:" and the name of
 the entity), an area that forces the room, and "Add the device if missing" (on by
 default). They run one report after the other (`mode: queued`), and a report that
-is not closed yet is not made again.
+is not closed yet is not made again. They need a token with the Write right, and
+find the place from the entity as described in
+[Where the report goes](#where-the-report-goes).
 
 To try an automation made from a blueprint, put the entity in the wanted state
 (**Developer tools > States**, set the state, then wait for the duration), not
@@ -319,7 +321,7 @@ it stops with the message "Run by hand: nothing is reported" and creates nothing
 
 ### Requests
 
-The integration reads Housecairn every five minutes, with five requests: the two
+The integration reads HouseCairn every five minutes, with five requests: the two
 task lists and the stock list of the sensors (the to-do list uses the same two
 task lists), the tasks without a date (`due=none`), and the tasks done in the
 last seven days. The rooms are read once, and again only when a listed task is
@@ -328,17 +330,17 @@ closed (two requests), then creates one if needed. With `entity_id`, it also
 reads the rooms (kept one minute), the linked item or the items of the room, and
 adds the item if asked: never between two calls, never on a schedule. At setup it also
 sends one harmless request to find out whether the token has the Write right
-(an undo of a task that does not exist: Housecairn refuses it without changing
-anything). The sensors and the list become unavailable while Housecairn cannot
+(an undo of a task that does not exist: HouseCairn refuses it without changing
+anything). The sensors and the list become unavailable while HouseCairn cannot
 be reached, and come back on their own.
 
-"Today" is the date in the time zone of Home Assistant, while Housecairn decides
+"Today" is the date in the time zone of Home Assistant, while HouseCairn decides
 what is overdue in the time zone of its instance. Use the same time zone for
 both, or the two sensors may disagree for a few hours around midnight.
 
 ## Diagnostics
 
-**Settings > Devices & services > Housecairn > Download diagnostics** gives the
+**Settings > Devices & services > HouseCairn > Download diagnostics** gives the
 counts and dates the integration read, whether the last update succeeded, and
 how many devices are linked to an item (a count, without any name or identifier).
 The token, the address of the instance, the name of the home, the names of rooms
@@ -354,6 +356,6 @@ uv run mypy
 uv run pytest
 ```
 
-The tests simulate the Housecairn API with answers captured from Housecairn
+The tests simulate the HouseCairn API with answers captured from HouseCairn
 itself (`tests/fixtures/api/`); `tests/fixtures/openapi.yaml` is the schema the
 client was written against.

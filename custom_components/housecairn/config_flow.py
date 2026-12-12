@@ -130,7 +130,7 @@ class HouseCairnConfigFlow(ConfigFlow, domain=DOMAIN):
         except HouseCairnError as exc:
             error = _error_key(exc)
             if error == "unknown":
-                _LOGGER.warning("Unexpected answer from Housecairn: %s", exc)
+                _LOGGER.warning("Unexpected answer from HouseCairn: %s", exc)
             return error
         open_homes = [home for home in homes if not home.locked]
         if not homes:
@@ -172,7 +172,7 @@ class HouseCairnConfigFlow(ConfigFlow, domain=DOMAIN):
         try:
             url = _discovered_url(discovery_info.config)
         except ValueError:
-            _LOGGER.warning("Ignored an announcement of the Housecairn app without an address")
+            _LOGGER.warning("Ignored an announcement of the HouseCairn app without an address")
             return self.async_abort(reason="invalid_discovery_info")
         # The unique ID of an entry is its home, and one token may open several homes of
         # the same app: every entry made by discovery follows the app, which is what
@@ -196,7 +196,7 @@ class HouseCairnConfigFlow(ConfigFlow, domain=DOMAIN):
         # An entry made by hand for this very address: nothing to add, nothing changed.
         self._async_abort_entries_match({CONF_URL: url})
         self._input = {CONF_URL: url, CONF_VERIFY_SSL: True}
-        self._app_name = discovery_info.name or "Housecairn"
+        self._app_name = discovery_info.name or "HouseCairn"
         self.context["title_placeholders"] = {"name": self._app_name}
         return await self.async_step_hassio_confirm()
 
@@ -314,7 +314,7 @@ class HouseCairnConfigFlow(ConfigFlow, domain=DOMAIN):
             except HouseCairnError as exc:
                 errors["base"] = _error_key(exc)
                 if errors["base"] == "unknown":
-                    _LOGGER.warning("Unexpected answer from Housecairn: %s", exc)
+                    _LOGGER.warning("Unexpected answer from HouseCairn: %s", exc)
             else:
                 self._new_token = user_input[CONF_API_TOKEN]
                 if not can_write:

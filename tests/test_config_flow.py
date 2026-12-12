@@ -482,7 +482,10 @@ async def test_the_dialog_after_sso_required_explains_the_token_to_create() -> N
         assert "{home}" in step["description"]
     english = json.loads(STRINGS.read_text())["config"]["step"]["reauth_sso"]["description"]
     assert "Continue with" in english
-    assert "changed the provider" in english
+    assert "New API token" in english
+    # Why the token no longer opens the home is in the guide, not in the dialog.
+    guide = (pathlib.Path(__file__).parents[1] / "docs" / "guide.md").read_text()
+    assert "requires another provider" in guide
 
 
 # ---------- the Housecairn app of Home Assistant, found by discovery ----------
@@ -771,5 +774,6 @@ async def test_the_texts_of_the_discovered_app() -> None:
         assert step["title"] == f"{{addon}} ({app})"
         assert list(step["data"]) == [CONF_API_TOKEN]
         assert "invalid_discovery_info" in config["abort"]
-    english = json.loads(STRINGS.read_text())["config"]["step"]["user"]["description"]
-    assert "found on its own" in english
+    # The dialog stays short; the README says that the app is found on its own.
+    readme = (pathlib.Path(__file__).parents[1] / "README.md").read_text()
+    assert "found on its own" in readme

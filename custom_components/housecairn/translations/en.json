@@ -3,75 +3,75 @@
     "flow_title": "{name} (Home Assistant app)",
     "step": {
       "user": {
-        "title": "Connect to Housecairn",
-        "description": "Create an API token in Housecairn (More, Me, API tokens), bound to the home to show. Give it the Read right to see the tasks, and Read and Write to also mark them Done and report problems from Home Assistant. Home Assistant calls Housecairn with this token; Housecairn never receives a Home Assistant token. The Housecairn app of Home Assistant is found on its own: it is offered in Settings, Devices & services, and asks for the token only.",
+        "title": "Connect to HouseCairn",
+        "description": "Create a token in HouseCairn: More, Me, API tokens.",
         "data": {
-          "url": "Address of Housecairn",
-          "api_token": "Housecairn API token",
+          "url": "HouseCairn address",
+          "api_token": "HouseCairn API token",
           "verify_ssl": "Verify the TLS certificate"
         },
         "data_description": {
           "url": "For example {example_url}",
-          "api_token": "Starts with hc_. It is stored in this configuration entry only.",
-          "verify_ssl": "Leave on unless the certificate is one you trust and Home Assistant does not."
+          "api_token": "Read; Write to mark a task done or report a problem.",
+          "verify_ssl": "Turn off only for a self-signed certificate you trust."
         }
       },
       "hassio_confirm": {
         "title": "{addon} (Home Assistant app)",
-        "description": "Home Assistant found the {addon} app on this system and reaches it directly, without an address to enter. In the app (open it from the sidebar), create an API token (More, Me, API tokens), bound to the home to show, with the Read right, or Read and Write to also mark tasks Done and report problems from Home Assistant.",
+        "description": "Create a token in {addon}: More, Me, API tokens.",
         "data": {
-          "api_token": "Housecairn API token"
+          "api_token": "HouseCairn API token"
         },
         "data_description": {
-          "api_token": "Starts with hc_. It is stored in this configuration entry only."
+          "api_token": "Read; Write to mark a task done or report a problem."
         }
       },
       "home": {
         "title": "Choose the home",
-        "description": "This token is bound to several homes. Each home is added on its own; add the next one by setting up the integration again.",
+        "description": "Add one home now, and the others by adding the integration again.",
         "data": {
           "home_id": "Home"
         }
       },
       "reauth_confirm": {
         "title": "New token for {home}",
-        "description": "Housecairn refused the token: it has expired, was revoked, or is no longer bound to this home. Create a new token in Housecairn (More, Me, API tokens), bound to this home, with the Read right, and the Write right to mark tasks Done.",
+        "description": "HouseCairn refused the token. Create a new one with the same rights: More, Me, API tokens.",
         "data": {
-          "api_token": "Housecairn API token"
+          "api_token": "HouseCairn API token"
         }
       },
       "reauth_sso": {
         "title": "New token for {home}",
-        "description": "{home} requires signing in through a sign-in provider, and the saved token does not carry it: it was created in a session that was not signed in through that provider, or an owner changed the provider the home requires. In Housecairn, open More, Me, API tokens, Create a token: next to this home, use Continue with and the name of the provider, then tick the home. Give the new token the Read right, and the Write right to mark tasks Done.",
+        "description": "{home} opens only after signing in through its provider. In New API token, use Continue with next to {home}, then create it.",
         "data": {
-          "api_token": "Housecairn API token"
+          "api_token": "HouseCairn API token"
         }
       },
       "read_only": {
         "title": "Read-only token",
-        "description": "This token can read {home} but cannot change it: the to-do list is shown but tasks cannot be marked Done from Home Assistant, and the Report action is refused. To allow it, create a token with the Read and Write rights in Housecairn (More, Me, API tokens) and set up the integration again. Continue to add the home read-only."
+        "description": "This token can read {home} but cannot mark a task done or report a problem. Continue to add it read-only."
       },
       "reauth_read_only": {
         "title": "Read-only token",
-        "description": "The new token works but cannot change {home}: tasks cannot be marked Done from Home Assistant until a token with the Read and Write rights is saved. Continue to save it anyway."
+        "description": "The new token can read {home} but cannot mark a task done or report a problem. Continue to save it anyway."
       }
     },
     "error": {
       "invalid_url": "Enter an http or https address, without query or credentials.",
-      "cannot_connect": "Housecairn could not be reached at this address.",
-      "ssl_error": "The TLS certificate of the server was refused.",
-      "invalid_auth": "Housecairn refused the token: it is invalid, expired or revoked.",
-      "insufficient_scope": "The token does not have the Read right.",
-      "no_homes": "The token is not bound to any home.",
-      "home_locked": "This home requires signing in through a sign-in provider, and the token was not created in a session signed in through it. In Housecairn, use Continue with next to the home on the New API token screen, then create the token.",
-      "wrong_home": "The token is not bound to this home.",
-      "unknown": "Unexpected answer from Housecairn."
+      "cannot_connect": "HouseCairn cannot be reached at this address. Check it and try again.",
+      "ssl_error": "The certificate of this address was refused. Check the address and the certificate setting.",
+      "invalid_auth": "Invalid, expired or revoked token. Check it, or create a new one.",
+      "insufficient_scope": "The token does not have the Read right. Create one with Read.",
+      "no_homes": "The token opens no home. Create one and tick the home to show.",
+      "home_locked": "This home opens only after signing in through its provider. In New API token, use Continue with next to the home, then create it.",
+      "wrong_home": "The token does not open this home. Create one that opens it.",
+      "unknown": "Unexpected answer from HouseCairn. Try again later."
     },
     "abort": {
       "already_configured": "This home is already configured.",
       "reauth_successful": "The new token is saved.",
-      "probe_failed": "Housecairn could not tell what this token may do. Try again.",
-      "invalid_discovery_info": "The Housecairn app announced no usable address."
+      "probe_failed": "HouseCairn could not check the rights of the token. Try again.",
+      "invalid_discovery_info": "The HouseCairn app gave no address. Add the integration with its address instead."
     }
   },
   "entity": {
@@ -97,56 +97,56 @@
   },
   "exceptions": {
     "auth_failed": {
-      "message": "Housecairn refused the token."
+      "message": "HouseCairn refused the token. Enter a new one when Home Assistant asks."
     },
     "home_locked": {
-      "message": "This home requires signing in through a sign-in provider that the token does not carry."
+      "message": "This home opens only after signing in through its provider. Create a new token."
     },
     "cannot_connect": {
-      "message": "Housecairn could not be reached."
+      "message": "HouseCairn cannot be reached. Try again later."
     },
     "unexpected_response": {
-      "message": "Unexpected answer from Housecairn: {error}"
+      "message": "Unexpected answer from HouseCairn: {error}"
     },
     "occurrence_gone": {
-      "message": "{task} is no longer in the list: it was done, skipped or removed in Housecairn. The list has been refreshed."
+      "message": "{task} was done, skipped or removed in HouseCairn. The list is refreshed."
     },
     "already_closed": {
-      "message": "{task} was already marked done or skipped in Housecairn. The list has been refreshed."
+      "message": "{task} was already done or skipped in HouseCairn. The list is refreshed."
     },
     "completion_refused": {
-      "message": "Housecairn refused to mark {task} done. The list has been refreshed."
+      "message": "HouseCairn refused to mark {task} done. The list is refreshed."
     },
     "write_scope_missing": {
-      "message": "The Housecairn token does not have the Write right: tasks cannot be marked Done. Create a token with the Read and Write rights and set up the integration again."
+      "message": "This token cannot mark a task done. Set up the integration again with a Read and Write token."
     },
     "only_done": {
-      "message": "Housecairn lists can only mark a task done, or take back a Done, from Home Assistant; change anything else in Housecairn."
+      "message": "From Home Assistant you can only mark a task done, or undo it. Change the rest in HouseCairn."
     },
     "sso_required": {
-      "message": "This home requires signing in through a sign-in provider that the token does not carry (it was created outside a session of that provider, or the provider changed). Home Assistant asks for a new token."
+      "message": "This home opens only after signing in through its provider. Home Assistant asks for a new token."
     },
     "already_reopened": {
-      "message": "{task} is not marked done in Housecairn any more. The list has been refreshed."
+      "message": "{task} is no longer done in HouseCairn. The list is refreshed."
     },
     "undo_refused": {
-      "message": "Housecairn refused to take back the Done of {task}: the next time this task is due has been changed since. Change it in Housecairn. The list has been refreshed."
+      "message": "{task} cannot be undone: its next date has changed since. Change it in HouseCairn."
     },
     "report_needs_write": {
-      "message": "The Housecairn token of {home} does not have the Write right: it cannot report a problem. Create a token with the Read and Write rights and enter it in the integration."
+      "message": "The token of {home} cannot report a problem. Enter a Read and Write token in the integration."
     },
     "report_refused": {
-      "message": "Housecairn refused the report: {error}"
+      "message": "HouseCairn refused the report: {error}"
     }
   },
   "services": {
     "report": {
       "name": "Report a problem",
-      "description": "Reports a problem in a home of Housecairn, as the person who owns the token. Nothing is created when a report of that person with the same title and the same place is not closed yet. Needs a token with the Write right. Without an identifier, the place is found from the entity that saw the problem: the room by its area, the item by its device.",
+      "description": "Reports a problem in a HouseCairn home, once while it is open. Needs a token with the Write right.",
       "fields": {
         "config_entry_id": {
           "name": "Home",
-          "description": "The Housecairn home to report the problem in."
+          "description": "The HouseCairn home to report the problem in."
         },
         "title": {
           "name": "Title",
@@ -154,27 +154,27 @@
         },
         "room": {
           "name": "Room",
-          "description": "Identifier of a room of the home, to say where. At most one of room, item and stock item."
+          "description": "Identifier of a room. At most one of room, item, stock item."
         },
         "item": {
           "name": "Item",
-          "description": "Identifier of an item of the home, to say where."
+          "description": "Identifier of an item."
         },
         "article": {
           "name": "Stock item",
-          "description": "Identifier of a stock item of the home, to say which."
+          "description": "Identifier of a stock item."
         },
         "entity_id": {
           "name": "Entity",
-          "description": "The entity that saw the problem, when no identifier is given: its area (or its device's) gives the room of the same name, and its device the item of that room with the same name."
+          "description": "Without an identifier, the room and item come from this entity."
         },
         "area_id": {
           "name": "Area",
-          "description": "An area whose room of the same name is used instead of the area of the entity."
+          "description": "Use the room named after this area instead."
         },
         "create_item": {
           "name": "Add the device if missing",
-          "description": "When the room has no item with the name of the device, add the device to the room as a piece of equipment, with its manufacturer and model."
+          "description": "Add the device as equipment when the room does not have it."
         }
       }
     }

@@ -187,7 +187,7 @@ class PlaceFinder:
         except (HouseCairnRejectedError, HouseCairnScopeError) as exc:
             # A viewer of the home may report but not add an item; a name Housecairn
             # refuses. The report is what matters: it goes to the room alone.
-            _LOGGER.warning("Housecairn did not add the device as an item (%s)", type(exc).__name__)
+            _LOGGER.warning("HouseCairn did not add the device as an item (%s)", type(exc).__name__)
             return Place(room=room, room_match=room_match)
         return await self._linked(device, created, room, room_match, ItemMatch.CREATED)
 

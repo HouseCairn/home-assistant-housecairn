@@ -1,6 +1,6 @@
 {
   "domain": "housecairn",
-  "name": "Housecairn",
+  "name": "HouseCairn",
   "codeowners": ["@Robvred"],
   "config_flow": true,
   "dependencies": [],

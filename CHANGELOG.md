@@ -3,6 +3,15 @@
 The versions of the integration, the newest first. The plan of each lot is in
 [docs/plan.md](docs/plan.md).
 
+## Unreleased
+
+- **Shorter texts, in English and French.** The dialogs, errors and the action
+  say what happened and what to do, in 25 words at most (12 for the help of a
+  field), with the words of the HouseCairn web application; the detail is in
+  the [guide](docs/guide.md). The name shown is **HouseCairn**. A test,
+  `tests/test_texts.py`, keeps these limits. Nothing else changes: same keys,
+  entity IDs and behaviour.
+
 ## 0.3.0 (2026-11-18)
 
 A feature version: the Housecairn app of Home Assistant is found on its own, with

@@ -85,7 +85,7 @@ async def test_one_device_per_home(
     device = device_registry.async_get_device_by_identifier((DOMAIN, HOME_ID), entry.entry_id)
     assert device is not None
     assert device.name == "Main house"
-    assert device.manufacturer == "Housecairn"
+    assert device.manufacturer == "HouseCairn"
     assert device.configuration_url == URL
     entities = er.async_entries_for_config_entry(entity_registry, entry.entry_id)
     assert sorted(e.unique_id for e in entities) == sorted(

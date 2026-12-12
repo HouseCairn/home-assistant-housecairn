@@ -1,5 +1,5 @@
 name: Question
-description: Ask a question about the Housecairn integration for Home Assistant.
+description: Ask a question about the HouseCairn integration for Home Assistant.
 labels:
   - question
 body:
