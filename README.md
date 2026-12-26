@@ -2,9 +2,9 @@
 
 <p align="center"><img src="custom_components/housecairn/brand/logo@2x.png" alt="HouseCairn" width="320"></p>
 
-**Everything your home needs, room by room: what to do, when, with what, and for how much.**
+**Your home's upkeep, remembered for you.**
 
-HouseCairn helps you not forget the upkeep of your home, know what it costs and plan its renovation work, room by room. See [what HouseCairn does](https://github.com/HouseCairn/housecairn#what-it-does).
+HouseCairn tracks what each room and appliance needs, reminds the household when it's due, and tells you what to buy. Projects, quotes and budget too. See [what HouseCairn does](https://github.com/HouseCairn/housecairn#what-it-does).
 
 This integration brings HouseCairn into Home Assistant: see what needs doing in
 your home on a dashboard, and mark it done there. For example:
@@ -21,12 +21,12 @@ your home on a dashboard, and mark it done there. For example:
 [![HACS: custom repository](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
 ![Home Assistant 2026.10 or later](https://img.shields.io/badge/Home%20Assistant-2026.10%2B-41BDF5.svg)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
-![status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
+![status: beta](https://img.shields.io/badge/status-beta-orange.svg)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=HouseCairn&repository=home-assistant-housecairn&category=integration)
 
 > [!WARNING]
-> HouseCairn is alpha software. Expect bugs and breaking changes between versions.
+> HouseCairn is beta software. Expect bugs and breaking changes between versions.
 > Back up your HouseCairn instance before every upgrade, of HouseCairn or of this integration.
 
 No screenshot yet: none has been taken in a real Home Assistant instance.
@@ -44,12 +44,12 @@ documentation is at <https://docs.housecairn.app>.
 - **A calendar per home**, named **Tasks**: each open task with a date is an
   all-day event, with its room, in the calendar dashboard and in automations.
 - **Mark a task done** by checking it: HouseCairn records it today and creates
-  the next occurrence of a repeating task. Unchecking a task done in the last
+  the next time of a repeating task. Unchecking a task done in the last
   seven days takes the "Done" back.
 - **An action to report a problem**: `housecairn.report` creates a report in
   HouseCairn from an automation, without ever making a duplicate (example in
   the [guide](docs/guide.md#action-report-a-problem)). Given the entity that saw
-  the problem, it finds the room by the area of the entity and the item by its
+  the problem, it finds the room by the area of the entity and the equipment by its
   device, and can add the device to the room when it is missing
   ([how](docs/guide.md#where-the-report-goes)).
 - **Two blueprints**: report when an entity stays in a state (a leak, a boiler
@@ -60,7 +60,7 @@ documentation is at <https://docs.housecairn.app>.
 - **Reauthentication** when the token expires or is revoked: Home Assistant asks
   for a new one.
 - **Diagnostics** without the token, the address, or the names of the home,
-  rooms, items, tasks and stock items.
+  rooms, equipment, tasks and stock items.
 - English and French.
 
 ## Install
@@ -105,7 +105,7 @@ token bound to several homes and a home that requires a sign-in provider:
   HouseCairn.
 - **Tasks due more than 14 days ahead** are not in the to-do list; tasks done
   more than seven days ago are not either. Undoing a "Done" is refused when
-  the next occurrence of a repeating task has been changed since.
+  the next time of a repeating task has been changed since.
 - **A home that requires a sign-in provider** needs a token created while signed
   in through that provider; otherwise HouseCairn refuses it
   ([how](docs/guide.md#a-home-that-requires-a-sign-in-provider)).
@@ -115,23 +115,24 @@ token bound to several homes and a home that requires a sign-in provider:
 - **The room is found by name**: the area in Home Assistant and the room in
   HouseCairn must have the same name (case, accents and spaces aside). No room
   is ever created; no match, or several, gives a report without a place. Adding
-  a device as an item needs a person who may change the home (not a viewer).
+  a device as equipment needs a person who may change the home (not a viewer).
 - **Polling every five minutes** (five requests); the list is read again right
   after a task is marked done or taken back.
 - **"Today" is the date in Home Assistant's time zone**, while HouseCairn decides
   what is overdue in its own: use the same time zone for both.
-- **The calendar shows the next occurrence of each repeating task**, not the
-  ones after it (HouseCairn creates them when the previous one is done), and no
+- **The calendar shows the next time of each repeating task**, not the
+  ones after it (HouseCairn schedules them when the previous one is done), and no
   task without a date. It is read only.
 - **No other action than `housecairn.report`**: planned in
   [docs/plan.md](docs/plan.md).
 
 ## Project status
 
-**Alpha.** 0.1.0 is the first version, a test version: sensors, the
-to-do list with "Done" and "Undo", tasks without a date, the `housecairn.report`
-action. It needs HouseCairn 0.1.0 or later. Expect changes from one 0.x version
-to the next; the [changelog](CHANGELOG.md) says what changed.
+**Beta.** The latest version is 0.3.1: sensors, the to-do list with "Done" and
+"Undo", tasks without a date, the `housecairn.report` action and two blueprints;
+the calendar is in the next one. It needs HouseCairn 0.1.0 or later. Expect
+changes from one 0.x version to the next; the [changelog](CHANGELOG.md) says
+what changed.
 
 ## Privacy and security
 
