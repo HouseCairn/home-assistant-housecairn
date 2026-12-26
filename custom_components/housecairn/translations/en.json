@@ -89,6 +89,11 @@
         "name": "Stock items below threshold"
       }
     },
+    "calendar": {
+      "tasks": {
+        "name": "Tasks"
+      }
+    },
     "todo": {
       "tasks": {
         "name": "Tasks"

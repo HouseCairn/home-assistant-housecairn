@@ -3,6 +3,15 @@
 The versions of the integration, the newest first. The plan of each lot is in
 [docs/plan.md](docs/plan.md).
 
+## Unreleased
+
+- **A calendar per home**, named **Tasks**. Each open task with a date is an
+  all-day event on its due date, with its room as the description, from the
+  occurrences of the HouseCairn API (no change in HouseCairn). The state shows
+  the next task, today included. A read-only token is enough. Tasks without a
+  date stay in the to-do list; a repeating task shows its next occurrence only.
+  See the [guide](docs/guide.md#calendar).
+
 ## 0.3.1 (2026-12-12)
 
 - **Shorter texts, in English and French.** The dialogs, errors and the action

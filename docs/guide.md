@@ -13,7 +13,7 @@ token** that you create in HouseCairn and paste into the setup dialog.
   90 days or a year); the token is shown once, so copy it into the setup dialog
   of Home Assistant. You can revoke it from the same screen at any time.
 - **No Home Assistant token is ever created, asked for or sent to HouseCairn.**
-- Rights of the token: **Read** is enough for the sensors and the to-do list.
+- Rights of the token: **Read** is enough for the sensors, the calendar and the to-do list.
   Add **Write** to mark a task done from Home Assistant, take a "Done" back and
   report a problem. Without Write the to-do list is shown but read-only, and
   the action is refused. The token is bound to the homes
@@ -120,7 +120,8 @@ one.
 
 ## What you get
 
-One device per home, with these sensors:
+One device per home, with these sensors, a [calendar](#calendar) and a
+[to-do list](#to-do-list):
 
 | Sensor | State | Attributes |
 | --- | --- | --- |
@@ -167,6 +168,31 @@ what deleting a line of a to-do list means. Plan and change tasks in HouseCairn.
 If somebody closed the task in HouseCairn meanwhile, or removed it, Home
 Assistant says so ("already done or skipped in HouseCairn") and the list is
 refreshed.
+
+### Calendar
+
+One calendar per home, named **Tasks**, read only. Each **open task with a date**
+is an all-day event on that date, titled with the task and described with its room
+when it has one. The calendar entity shows the next event, today included, so a
+task due today turns it **on**; the events of a month or a week are read from
+HouseCairn when the calendar is opened, the dates asked for being those of the
+time zone of Home Assistant.
+
+What it does not show, on purpose:
+
+- **Tasks without a date**: they are in the [to-do list](#to-do-list).
+- **Tasks done**: a task marked done leaves the calendar; the to-do list keeps
+  those of the last seven days.
+- **The next occurrences of a repeating task**: HouseCairn creates an occurrence
+  when the previous one is done, so only the next one exists. A yearly task due
+  in a year is shown in a year's calendar, the one after it is not.
+- **A time of day or a duration**: HouseCairn dates a task by day, so every event
+  lasts a whole day.
+
+A token with the Read right is enough. The events of a task hidden by HouseCairn
+until a few days before its date are shown, since the calendar is made to plan
+ahead. When HouseCairn cannot be reached, Home Assistant reports the error for
+that range and the calendar entity keeps the state of the last update.
 
 ### Action: report a problem
 
@@ -324,7 +350,9 @@ it stops with the message "Run by hand: nothing is reported" and creates nothing
 The integration reads HouseCairn every five minutes, with five requests: the two
 task lists and the stock list of the sensors (the to-do list uses the same two
 task lists), the tasks without a date (`due=none`), and the tasks done in the
-last seven days. The rooms are read once, and again only when a listed task is
+last seven days. The calendar adds nothing to them: it reads the tasks of the
+range it is asked for (one request, plus the rooms when one is not known yet),
+only when a dashboard, an automation or a call to `calendar.get_events` asks. The rooms are read once, and again only when a listed task is
 in a room not seen yet. The action reads the reports of the person that are not
 closed (two requests), then creates one if needed. With `entity_id`, it also
 reads the rooms (kept one minute), the linked item or the items of the room, and

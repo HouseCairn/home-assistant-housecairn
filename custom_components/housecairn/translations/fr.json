@@ -89,6 +89,11 @@
         "name": "Articles sous le seuil"
       }
     },
+    "calendar": {
+      "tasks": {
+        "name": "Tâches"
+      }
+    },
     "todo": {
       "tasks": {
         "name": "Tâches"

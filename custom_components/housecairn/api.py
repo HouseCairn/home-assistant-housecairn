@@ -311,6 +311,23 @@ class HouseCairnClient:
         )
         return Rows([Occurrence.from_api(row) for row in rows.items], rows.complete)
 
+    async def open_between(
+        self, home_id: str, first: datetime.date, last: datetime.date
+    ) -> Rows[Occurrence]:
+        """Open occurrences due from `first` to `last` included, by due date.
+
+        Hidden ones are included: a calendar shows what is planned, not only what
+        Housecairn already shows. Overdue ones are in the range when their date is.
+        """
+        params = {
+            "status": "open",
+            "due_after": first.isoformat(),
+            "due_before": last.isoformat(),
+            "include_hidden": "true",
+        }
+        rows = await self._list(f"/homes/{home_id}/occurrences/", params)
+        return Rows([Occurrence.from_api(row) for row in rows.items], rows.complete)
+
     async def undated(self, home_id: str) -> Rows[Occurrence]:
         """The open occurrences without a date, one per task (`GET /tasks/?due=none`).
 
