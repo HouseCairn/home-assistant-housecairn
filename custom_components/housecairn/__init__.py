@@ -19,7 +19,7 @@ from .coordinator import HouseCairnConfigEntry, HouseCairnCoordinator
 from .places import STORAGE_VERSION, store_key
 from .services import async_setup_services
 
-PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.TODO]
+PLATFORMS: list[Platform] = [Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
 
 # Set up from the UI only: nothing to read in configuration.yaml.
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)

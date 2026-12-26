@@ -159,6 +159,11 @@ class HouseCairnCoordinator(DataUpdateCoordinator[HouseCairnData]):
             rooms=dict(self._rooms),
         )
 
+    async def async_room_names(self, rows: list[Occurrence]) -> dict[str, str]:
+        """The names of the rooms by id, read again when a row is in one not known yet."""
+        await self._read_rooms(rows)
+        return dict(self._rooms)
+
     async def _read_rooms(self, rows: list[Occurrence]) -> None:
         """Read the rooms when a listed task is in one that is not known."""
         if all(row.room is None or row.room in self._rooms for row in rows):

@@ -41,6 +41,8 @@ documentation is at <https://docs.housecairn.app>.
 - **A to-do list per home**, named **Tasks**: open tasks overdue, due today or
   due in the next 14 days, with their date and room, then the open tasks
   without a date, then the tasks done in the last seven days (checked).
+- **A calendar per home**, named **Tasks**: each open task with a date is an
+  all-day event, with its room, in the calendar dashboard and in automations.
 - **Mark a task done** by checking it: HouseCairn records it today and creates
   the next occurrence of a repeating task. Unchecking a task done in the last
   seven days takes the "Done" back.
@@ -118,7 +120,10 @@ token bound to several homes and a home that requires a sign-in provider:
   after a task is marked done or taken back.
 - **"Today" is the date in Home Assistant's time zone**, while HouseCairn decides
   what is overdue in its own: use the same time zone for both.
-- **No calendar yet, and no other action than `housecairn.report`**: planned in
+- **The calendar shows the next occurrence of each repeating task**, not the
+  ones after it (HouseCairn creates them when the previous one is done), and no
+  task without a date. It is read only.
+- **No other action than `housecairn.report`**: planned in
   [docs/plan.md](docs/plan.md).
 
 ## Project status

@@ -96,6 +96,7 @@ async def test_one_device_per_home(
             "next_due_date",
             "low_stock_items",
             "tasks",
+            "calendar",
         )
     )
     assert {e.device_id for e in entities} == {device.id}

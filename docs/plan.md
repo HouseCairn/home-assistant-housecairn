@@ -183,10 +183,13 @@ Missing in the API, by endpoint:
   Assistant) kept by Housecairn, which would make the link survive a reinstall of
   Home Assistant and avoid a duplicate when two instances add the same device.
 
-## Lot 4: calendar
+## Lot 4: calendar (done, after 0.3.1)
 
-One `calendar` entity per home: each occurrence is an all-day event on its due
-date. Needs `read`.
+One `calendar` entity per home: each open occurrence is an all-day event on its due
+date, with its room as the description. Needs `read`. Built from
+`GET /homes/{home_id}/occurrences/?status=open&due_after=&due_before=&include_hidden=true`,
+read when a range is asked for; the state is the next task of the coordinator. Done
+tasks leave the calendar.
 
 Available: `GET /homes/{home_id}/occurrences/` with `due_after` and
 `due_before`, which is what `async_get_events` asks for.
