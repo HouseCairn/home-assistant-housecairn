@@ -4,17 +4,18 @@
 
 **Your home's upkeep, remembered for you.**
 
-HouseCairn tracks what each room and appliance needs, reminds the household when it's due, and tells you what to buy. Projects, quotes and budget too. See [what HouseCairn does](https://github.com/HouseCairn/housecairn#what-it-does).
+[HouseCairn](https://github.com/HouseCairn/housecairn) remembers the recurring
+upkeep of each room and appliance, keeps your repairs and projects with their
+quotes and contractors, and shows what your home costs you in a year. Free
+software you host yourself, no telemetry, no outside account.
 
-This integration brings HouseCairn into Home Assistant: see what needs doing in
-your home on a dashboard, and mark it done there. For example:
+This integration brings HouseCairn's tasks into Home Assistant: see what is
+overdue on a dashboard, check it off there, and let a leak sensor report the
+problem in the right room. For Home Assistant users who run HouseCairn, on its
+own server or as the [Home Assistant app](https://github.com/HouseCairn/home-assistant-addons).
 
-- the smoke detector test that is overdue shows in a sensor and in the
-  **Tasks** to-do list of the home;
-- the boiler service due today is checked off from that list, and HouseCairn
-  schedules the next one;
-- a leak sensor that stays wet, or a battery that stays low, reports a problem
-  in HouseCairn, in the right room, with one of the two blueprints.
+**[Install with HACS](#install)** (button below) &nbsp;·&nbsp;
+**[No HouseCairn yet? Try the demo](https://demo.housecairn.app)**
 
 [![CI](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/ci.yml?query=branch%3Amain)
 [![Validate](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/HouseCairn/home-assistant-housecairn/actions/workflows/validate.yml?query=branch%3Amain)
@@ -41,8 +42,9 @@ documentation is at <https://docs.housecairn.app>.
 - **A to-do list per home**, named **Tasks**: open tasks overdue, due today or
   due in the next 14 days, with their date and room, then the open tasks
   without a date, then the tasks done in the last seven days (checked).
-- **A calendar per home**, named **Tasks**: each open task with a date is an
-  all-day event, with its room, in the calendar dashboard and in automations.
+- **A calendar per home**, named **Tasks** (on `main`, in the next version):
+  each open task with a date is an all-day event, with its room, in the
+  calendar dashboard and in automations.
 - **Mark a task done** by checking it: HouseCairn records it today and creates
   the next time of a repeating task. Unchecking a task done in the last
   seven days takes the "Done" back.
@@ -164,12 +166,12 @@ pull request says which tool was used.
 - [housecairn](https://github.com/HouseCairn/housecairn): the web application, to install first.
 - [home-assistant-addons](https://github.com/HouseCairn/home-assistant-addons): HouseCairn as a Home Assistant app (add-on).
 - [home-assistant-housecairn](https://github.com/HouseCairn/home-assistant-housecairn): the Home Assistant integration (HACS) (this repository).
-- [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, in development, not on the stores yet.
+- [housecairn-mobile](https://github.com/HouseCairn/housecairn-mobile): the phone app for iOS and Android, iPhone beta on TestFlight, not on the stores yet.
+- [housecairn-relay](https://github.com/HouseCairn/housecairn-relay): the relay for the end-to-end encrypted household sync of the phone app, in development.
 - [website](https://github.com/HouseCairn/website): the site <https://housecairn.app>.
 
 Website: <https://housecairn.app>. Documentation, in English and French:
 <https://docs.housecairn.app>.
-
 
 ## License
 
